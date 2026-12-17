@@ -62,6 +62,10 @@ useActiveAnchor(container, marker)
   transition: color 0.25s;
 }
 
+.outline-link.nested {
+  padding-left: 16px;
+}
+
 .outline-link:hover,
 .outline-link.active {
   color: var(--color-text);
