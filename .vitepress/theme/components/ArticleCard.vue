@@ -91,11 +91,12 @@ const getArticleLink = (url: string) => normalizeLink(url)
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
 }
-.tile:active {
+
+.article:active {
   scale: 0.98;
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .article {
     padding: 1.25rem;
   }
@@ -109,6 +110,7 @@ const getArticleLink = (url: string) => normalizeLink(url)
   .article:not(:active):hover {
     scale: 1.02;
   }
+
   .article:active {
     scale: 1.01;
   }

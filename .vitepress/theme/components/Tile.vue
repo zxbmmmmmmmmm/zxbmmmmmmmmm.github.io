@@ -23,6 +23,7 @@ defineProps<{
   background-color: var(--color-secondary-fg);
   color: var(--tile-color, var(--color-text));
   position: relative;
+  isolation: isolate;
   box-shadow: 0 0 0 0 var(--color-shadow);
   transition:
     scale 0.25s ease,
@@ -34,11 +35,11 @@ defineProps<{
 .tile::after {
   position: absolute;
   inset: 0;
-  z-index: 100;
+  z-index: 10;
   content: '';
   pointer-events: none;
   border-radius: inherit;
-  box-shadow: inset 0 0 0 0 white;
+  box-shadow: inset 0 0 0 0 #ffffff;
   transition: box-shadow 0.25s ease;
 }
 
@@ -48,7 +49,7 @@ defineProps<{
 }
 
 .tile:active::after {
-  box-shadow: inset 0 0 0 2px white;
+  box-shadow: inset 0 0 0 2px #ffffff;
 }
 
 @media (hover: hover) {
@@ -60,14 +61,15 @@ defineProps<{
   }
 
   .tile:hover:not(:active)::after {
-    box-shadow: inset 0 0 0 2px white;
+    box-shadow: inset 0 0 0 2px #ffffff;
   }
+
   .tile:active {
     scale: 1.03;
   }
 }
 
-@media (max-width: 520px) {
+@media (width <= 520px) {
   .tile {
     padding: 12px;
   }

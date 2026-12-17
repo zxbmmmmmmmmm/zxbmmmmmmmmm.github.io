@@ -1,3 +1,5 @@
+@layer base, prose, components, utilities;
+
 :root {
   color-scheme: light;
 
@@ -27,14 +29,17 @@
   --color-bg-elevated: #e8eaeb;
   --color-bg-subtle: #dedede;
   --color-bg-sunken: #ffffff;
-  /* Navigation — always dark (Metro signature) */
+  /* Navigation / Footer chrome — always dark (Metro signature) */
   --color-bg-nav: #1a1a1a;
+  --color-nav-fg: #d2d2d2;
+  --color-nav-fg-strong: #ffffff;
+  --color-nav-muted: #8e8e8e;
+  --color-nav-border: #333333;
 
   /* === Text === */
-  --color-text: rgba(0, 0, 0, 0.87);
-  --color-text-muted: rgba(0, 0, 0, 0.6);
-  --color-text-faint: rgba(0, 0, 0, 0.38);
-  --color-nav-fg: #d2d2d2;
+  --color-text: rgb(0 0 0 / 0.87);
+  --color-text-muted: rgb(0 0 0 / 0.6);
+  --color-text-faint: rgb(0 0 0 / 0.38);
 
   /* === Semantic === */
   --color-warning: #ffb300;
@@ -46,31 +51,33 @@
   --color-error-tint: #ffdad6;
   --color-error-tint-fg: #410002;
 
-  /* === Borders === */
-  --color-border: rgba(0, 0, 0, 0.18);
-  --color-divider: rgba(0, 0, 0, 0.12);
-  --color-scrim: rgba(0, 0, 0, 0.65);
+  /* === Borders & Surfaces === */
+  --color-border: rgb(0 0 0 / 0.18);
+  --color-divider: rgb(0 0 0 / 0.12);
+  --color-scrim: rgb(0 0 0 / 0.65);
+  --color-shadow: rgb(0 0 0 / 0.32);
 
   /* === Inverse === */
   --color-bg-inverse: #212121;
   --color-fg-inverse: #ffffff;
 
   /* === Layout === */
+  --content-max-width: 1200px;
   --header-height: 56px;
   --border-radius-control: 0px;
   --border-radius-overlay: 0px;
 
   /* === Typography (Metro: Segoe UI first) === */
-  --vp-font-family-base:
+  --font-sans:
     'Segoe UI', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     sans-serif;
-  --vp-font-family-mono:
+  --font-mono:
     'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono',
     monospace;
 
-  --color-shadow: rgba(0, 0, 0, 0.32);
-
   /* === VitePress compat aliases === */
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
   --vp-c-bg: var(--color-bg-page);
   --vp-c-bg-alt: var(--color-bg-elevated);
   --vp-c-bg-soft: var(--color-bg-card);
@@ -89,9 +96,6 @@
 html.dark {
   color-scheme: dark;
 
-  --color-accent: #098a94;
-
-  --color-accent-hover: #0aa5a9;
   --color-accent-tint: #004f56;
   --color-accent-tint-fg: #d0f8fb;
 
@@ -113,10 +117,9 @@ html.dark {
   --color-bg-sunken: #111111;
   --color-bg-nav: #0d0d0d;
 
-  --color-text: rgba(255, 255, 255, 0.87);
-  --color-text-muted: rgba(255, 255, 255, 0.6);
-  --color-text-faint: rgba(255, 255, 255, 0.38);
-  --color-nav-fg: #d2d2d2;
+  --color-text: rgb(255 255 255 / 0.87);
+  --color-text-muted: rgb(255 255 255 / 0.6);
+  --color-text-faint: rgb(255 255 255 / 0.38);
 
   --color-warning-tint: #6d5002;
   --color-warning-tint-fg: #f7c392;
@@ -125,12 +128,12 @@ html.dark {
   --color-error-tint: #93000a;
   --color-error-tint-fg: #ffdad6;
 
-  --color-border: rgba(255, 255, 255, 0.15);
-  --color-divider: rgba(255, 255, 255, 0.08);
+  --color-border: rgb(255 255 255 / 0.15);
+  --color-divider: rgb(255 255 255 / 0.08);
+  --color-shadow: rgb(0 0 0 / 1);
 
   --color-bg-inverse: #ffffff;
   --color-fg-inverse: #000000;
-  --color-shadow: black;
 }
 
 @media (forced-colors: active) {
@@ -158,10 +161,13 @@ html.dark {
     --color-bg-subtle: ButtonFace;
     --color-bg-sunken: Canvas;
     --color-bg-nav: Canvas;
+    --color-nav-fg: CanvasText;
+    --color-nav-fg-strong: CanvasText;
+    --color-nav-muted: CanvasText;
+    --color-nav-border: CanvasText;
     --color-text: CanvasText;
     --color-text-muted: CanvasText;
     --color-text-faint: GrayText;
-    --color-nav-fg: CanvasText;
     --color-error: CanvasText;
     --color-error-fg: Canvas;
     --color-error-tint: CanvasText;
@@ -169,6 +175,5 @@ html.dark {
     --color-border: CanvasText;
     --color-divider: CanvasText;
     --color-scrim: Canvas;
-    --vp-c-text-3: GrayText;
   }
 }

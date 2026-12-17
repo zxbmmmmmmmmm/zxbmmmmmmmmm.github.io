@@ -31,8 +31,6 @@ import VButton from './VButton.vue'
 
 <style scoped>
 .about-card {
-  container-type: inline-size;
-  container-name: about-card;
   display: flex;
   padding: 0;
   background-color: var(--color-bg-card);
@@ -94,11 +92,5 @@ import VButton from './VButton.vue'
 html.dark .about-content-layer {
   background-color: var(--color-secondary-tint);
   color: var(--color-secondary-tint-fg);
-}
-
-@container about-card (max-width: 500px) {
-  .avatar {
-    display: none;
-  }
 }
 </style>

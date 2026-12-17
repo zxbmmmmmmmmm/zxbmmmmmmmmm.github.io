@@ -19,21 +19,24 @@ defineProps<{ friend: Friend }>()
   </Tile>
 </template>
 <style scoped>
-.avatar {
-  height: 128px;
-  width: 128px;
-}
 .friend-card {
   display: flex;
-  flex-direction: row;
   padding: 0;
   background: var(--color-bg-card-alt);
 }
 
+.avatar {
+  flex-shrink: 0;
+  height: 128px;
+  width: 128px;
+  object-fit: cover;
+}
+
 .friend-content {
+  flex: 1;
+  min-width: 0;
   padding: 12px 24px;
   display: flex;
-  width: 100%;
   gap: 12px;
   flex-direction: column;
   align-items: flex-start;

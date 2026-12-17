@@ -5,12 +5,12 @@ import ProjectsView from './components/ProjectsView.vue'
 import MermaidViewer from './components/MermaidViewer.vue'
 import FriendsView from './components/FriendsView.vue'
 import PostsView from './components/PostsView.vue'
-import './styles/base.css'
 import './styles/vars.css'
-import './styles/utilities.css'
+import './icons/icons.css'
+import './styles/base.css'
 import './styles/components/custom-block.css'
 import './styles/components/post.css'
-import './icons/icons.css'
+import './styles/utilities.css'
 
 export default {
   Layout,

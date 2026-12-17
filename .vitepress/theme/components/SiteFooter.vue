@@ -79,36 +79,22 @@ const year = new Date().getFullYear()
 <style scoped>
 .site-footer {
   background: var(--color-bg-nav);
-  color: #8e8e8e;
+  color: var(--color-nav-muted);
   font-size: 0.825rem;
   margin-top: auto;
 }
 
 .footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 48px;
-}
-
-.footer-bottom-text:first-child {
-  display: flex;
-
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px 48px;
-  gap: 16px;
-}
-
-.footer-inner:first-child {
   display: flex;
   gap: 4rem;
-  padding-top: 2.5rem;
-  padding-bottom: 2rem;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 2.5rem 48px 2rem;
 }
 
 .footer-logo {
   display: inline-block;
-  color: #ffffff;
+  color: var(--color-nav-fg-strong);
   font-size: 1.2rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
@@ -120,7 +106,7 @@ const year = new Date().getFullYear()
 }
 
 .footer-desc {
-  color: #8e8e8e;
+  color: var(--color-nav-muted);
   line-height: 1.6;
   max-width: 280px;
 }
@@ -131,46 +117,43 @@ const year = new Date().getFullYear()
   flex-wrap: wrap;
 }
 
-.footer-nav-group ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-rows: repeat(3, 1fr);
-  grid-auto-flow: column;
-
-  gap: 0.5rem 2rem;
-}
-
 .footer-nav-title {
-  color: #ffffff;
+  color: var(--color-nav-fg-strong);
   font-size: 0.8125rem;
   font-weight: 600;
   margin: 0 0 0.75rem;
 }
 
+.footer-nav-group ul {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  grid-auto-flow: column;
+  gap: 0.5rem 2rem;
+}
+
 .footer-nav-group a {
-  color: #8e8e8e;
+  color: var(--color-nav-muted);
   text-decoration: none;
 }
 
 .footer-nav-group a:hover {
-  color: #ffffff;
+  color: var(--color-nav-fg-strong);
 }
 
 .footer-bottom {
-  border-top: 1px solid #333333;
+  border-top: 1px solid var(--color-nav-border);
 }
 
-.footer-bottom .footer-inner {
+.footer-bottom-text {
   display: flex;
-  justify-content: space-between;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 24px 48px;
+  gap: 16px;
 }
 
-@media (max-width: 640px) {
-  .footer-inner:first-child {
+@media (width <= 640px) {
+  .footer-inner {
     flex-direction: column;
     gap: 2rem;
   }

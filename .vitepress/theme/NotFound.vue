@@ -10,38 +10,44 @@
 <style scoped>
 .layout {
   display: flex;
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin: 0 auto;
   padding: 24px;
-  gap:32px;
+  gap: 32px;
 }
-.description{
+
+.description {
   margin: auto 0;
 }
-.akrin{
-  max-width: 600x;
+
+.akrin {
+  max-width: 600px;
   max-height: 600px;
 }
-.description h1{
+
+.description h1 {
   font-size: 56px;
 }
-@media (max-width:960px){
-  .description h1{
-    font-size: 42px;
-  }
-  .description{
-    text-align: center;
-  }
-  .layout{
+
+@media (width <= 960px) {
+  .layout {
     flex-direction: column;
   }
-  .akrin{
+
+  .description {
+    text-align: center;
+  }
+
+  .description h1 {
+    font-size: 42px;
+  }
+
+  .akrin {
     margin: 0 auto;
   }
 }
-@media (prefers-color-scheme: dark) {
-  .akrin {
-    filter: invert();
-  }
+
+html.dark .akrin {
+  filter: invert();
 }
 </style>

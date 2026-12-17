@@ -33,7 +33,7 @@ const resolvedHref = computed(() => {
 <template>
   <component
     :is="component"
-    class="Button"
+    class="v-button"
     :class="[theme]"
     :href="resolvedHref"
     :rel="props.rel ?? (isExternal ? 'noreferrer' : undefined)"
@@ -43,7 +43,7 @@ const resolvedHref = computed(() => {
 </template>
 
 <style scoped>
-.Button {
+.v-button {
   display: inline-flex;
   gap: 12px;
   padding: 0.45rem 1rem;
@@ -52,34 +52,36 @@ const resolvedHref = computed(() => {
   text-align: center;
   background: var(--color-bg-subtle);
   border-radius: var(--border-radius-control);
-  transition: transform 0.2s ease;
+  transition:
+    scale 0.2s ease,
+    background-color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   text-decoration: none;
 }
 
-@media (hover: hover) {
-  .Button:hover {
-    color: var(--color-text);
-    background: var(--color-bg-elevated);
-  }
-}
-
-.Button :deep(svg) {
+.v-button :deep(svg) {
   fill: currentColor;
   stroke: currentColor;
 }
 
-.Button.accent {
+.v-button.accent {
   color: var(--color-accent-fg);
   background: var(--color-accent);
 }
 
-.Button.accent:hover {
-  color: var(--color-accent-fg);
-  background: var(--color-accent-hover);
+.v-button:active {
+  scale: 0.96;
 }
 
-.Button:active {
-  transform: scale(0.96);
+@media (hover: hover) {
+  .v-button:hover {
+    color: var(--color-text);
+    background: var(--color-bg-elevated);
+  }
+
+  .v-button.accent:hover {
+    color: var(--color-accent-fg);
+    background: var(--color-accent-hover);
+  }
 }
 </style>

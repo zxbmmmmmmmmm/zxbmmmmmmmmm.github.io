@@ -88,10 +88,13 @@ const postGroups = computed<YearGroup[]>(() => {
 }
 
 .article-list {
-  gap: 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.article-list li + li {
+  margin-top: 0;
 }
 
 .article-item {
@@ -124,7 +127,7 @@ const postGroups = computed<YearGroup[]>(() => {
   font-weight: 200;
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .article-year {
     font-size: 2rem;
   }
@@ -133,7 +136,8 @@ const postGroups = computed<YearGroup[]>(() => {
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
-  .article-date{
+
+  .article-date {
     display: none;
   }
 

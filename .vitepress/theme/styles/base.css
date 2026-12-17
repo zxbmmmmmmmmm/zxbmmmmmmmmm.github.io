@@ -1,4 +1,4 @@
-@layer __vitepress_base {
+@layer base {
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
@@ -19,20 +19,14 @@
     box-sizing: border-box;
   }
 
-  :root{
-    text-autospace: normal;
-  }
-
   html {
     line-height: 1.4;
     font-size: 16px;
-    color-scheme: light;
-    size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     overflow-x: hidden;
-  }
-
-  html.dark {
-    color-scheme: dark;
+    text-autospace: normal;
+    text-spacing-trim: normal;
   }
 
   body {
@@ -41,18 +35,16 @@
     min-width: 320px;
     min-height: 100vh;
     line-height: 24px;
-    font-family: var(--vp-font-family-base);
+    font-family: var(--font-sans);
     font-size: 16px;
     font-weight: 400;
-    color: var(--vp-c-text-1);
-    background-color: var(--vp-c-bg);
+    color: var(--color-text);
+    background-color: var(--color-bg-page);
     accent-color: var(--color-accent);
     font-synthesis: style;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-autospace: normal;
-    text-spacing-trim: normal;
   }
 
   main {
@@ -66,47 +58,49 @@
   h5,
   h6 {
     margin: 0;
-    line-height: 24px;
-    font-size: 16px;
+    font-weight: 200;
+    overflow-wrap: break-word;
   }
 
   h1 {
     font-size: 2.5em;
     line-height: 1.4;
-    font-weight: 200;
   }
 
   h2 {
     font-size: 2em;
     line-height: 1.3;
-    font-weight: 200;
   }
 
   h3 {
     font-size: 1.75em;
     line-height: 1.3;
-    font-weight: 200;
   }
 
   h4 {
     font-size: 1.5em;
     line-height: 1.2;
-    font-weight: 200;
   }
 
   h5 {
     font-size: 1.25em;
     line-height: 1.2;
-    font-weight: 200;
   }
+
   h6 {
     font-size: 1.2em;
     line-height: 1.2;
-    font-weight: 200;
   }
 
-  p {
+  p,
+  blockquote,
+  figure {
     margin: 0;
+  }
+
+  li,
+  p {
+    overflow-wrap: break-word;
   }
 
   strong,
@@ -114,21 +108,6 @@
     font-weight: 600;
   }
 
-  /**
-     * Avoid 300ms click delay on touch devices that support the `touch-action`
-     * CSS property.
-     *
-     * In particular, unlike most other browsers, IE11+Edge on Windows 10 on
-     * touch devices and IE Mobile 10-11 DON'T remove the click delay when
-     * `<meta name="viewport" content="width=device-width">` is present.
-     * However, they DO support removing the click delay via
-     * `touch-action: manipulation`.
-     *
-     * See:
-     * - http://v4-alpha.getbootstrap.com/content/reboot/#click-delay-optimization-for-touch
-     * - http://caniuse.com/#feat=css-touch-action
-     * - http://patrickhlauke.github.io/touch/tests/results/#suppressing-300ms-delay
-     */
   a,
   area,
   button,
@@ -142,12 +121,12 @@
   }
 
   a {
-    color: var(--vp-c-brand-1);
+    color: var(--color-accent);
     text-decoration: inherit;
-  }
 
-  a:hover {
-    color: var(--vp-c-brand-2);
+    &:hover {
+      color: var(--color-accent-hover);
+    }
   }
 
   ::selection {
@@ -162,15 +141,11 @@
     padding: 0;
   }
 
-  blockquote {
-    margin: 0;
-  }
-
   pre,
   code,
   kbd,
   samp {
-    font-family: var(--vp-font-family-mono);
+    font-family: var(--font-mono);
     text-autospace: no-autospace;
   }
 
@@ -183,10 +158,6 @@
   embed,
   object {
     display: block;
-  }
-
-  figure {
-    margin: 0;
   }
 
   img,
@@ -208,7 +179,6 @@
   }
 
   button {
-    padding: 0;
     font-family: inherit;
     background-color: transparent;
     background-image: none;
@@ -219,19 +189,14 @@
     cursor: pointer;
   }
 
-  button:focus,
   button:focus-visible {
     outline: 2px solid var(--color-text);
     outline-offset: 2px;
   }
 
-  button:focus:not(:focus-visible) {
-    outline: none !important;
-  }
-
-  input:focus,
-  textarea:focus,
-  select:focus {
+  input:focus:not(:focus-visible),
+  textarea:focus:not(:focus-visible),
+  select:focus:not(:focus-visible) {
     outline: none;
   }
 
@@ -243,28 +208,9 @@
     background-color: transparent;
   }
 
-  input:-ms-input-placeholder,
-  textarea:-ms-input-placeholder {
-    color: var(--vp-c-text-3);
-  }
-
-  input::-ms-input-placeholder,
-  textarea::-ms-input-placeholder {
-    color: var(--vp-c-text-3);
-  }
-
   input::placeholder,
   textarea::placeholder {
-    color: var(--vp-c-text-3);
-  }
-
-  :where(.vp-doc, .page_view)
-    :is(.custom-block, div[class*='language-'], pre, table) {
-    border-radius: var(--border-radius-overlay);
-  }
-
-  :where(.vp-doc, .page_view) :is(.custom-block, div[class*='language-']) {
-    overflow: hidden;
+    color: var(--color-text-faint);
   }
 
   input::-webkit-outer-spin-button,
@@ -289,19 +235,6 @@
     margin: 0;
     padding: 0;
   }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  li,
-  p {
-    overflow-wrap: break-word;
-  }
-
-
 
   sub,
   sup {
@@ -330,10 +263,10 @@
 
     a {
       color: LinkText;
-    }
 
-    a:hover {
-      color: Highlight;
+      &:hover {
+        color: Highlight;
+      }
     }
 
     ::selection {
@@ -344,10 +277,10 @@
 
   mjx-container {
     overflow-x: auto;
-  }
 
-  mjx-container > svg {
-    display: inline-block;
-    margin: auto;
+    > svg {
+      display: inline-block;
+      margin: auto;
+    }
   }
 }

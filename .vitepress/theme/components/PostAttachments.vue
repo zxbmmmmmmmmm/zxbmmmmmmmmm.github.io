@@ -52,16 +52,12 @@ function typeLabel(type: 'file' | 'zip', fileName: string): string {
 }
 
 .attachments-header {
-  padding: 0px 0px 12px;
+  padding-bottom: 12px;
 }
 
 .attachments-title {
   margin: 0;
   font-size: 16px;
-}
-
-.attachment-list .attachment-item {
-  margin-top: 0;
 }
 
 .attachments-description,
@@ -70,13 +66,6 @@ function typeLabel(type: 'file' | 'zip', fileName: string): string {
   color: var(--color-text-muted);
   font-size: 14px;
   line-height: 1.5;
-}
-
-.attachment-list {
-
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .attachment-item {
@@ -108,7 +97,6 @@ function typeLabel(type: 'file' | 'zip', fileName: string): string {
   font-size: 14px;
   line-height: 1;
   text-decoration: none;
-  transition: background-color 0.2s;
 }
 
 .attachment-download-label,
@@ -122,6 +110,7 @@ function typeLabel(type: 'file' | 'zip', fileName: string): string {
 .attachment-download-label {
   background: var(--color-accent);
   white-space: nowrap;
+  transition: background-color 0.2s;
 }
 
 .attachment-type {
@@ -132,8 +121,11 @@ function typeLabel(type: 'file' | 'zip', fileName: string): string {
 }
 
 .attachment-download:hover {
-  background: var(--color-accent-hover);
   color: var(--color-accent-fg);
+}
+
+.attachment-download:hover .attachment-download-label {
+  background: var(--color-accent-hover);
 }
 
 .attachment-download:focus-visible {

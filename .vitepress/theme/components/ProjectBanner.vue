@@ -238,7 +238,7 @@ onUnmounted(() => {
   min-height: 100%;
   overflow: hidden;
   background: var(--color-bg-inverse);
-  color: white;
+  color: #ffffff;
   isolation: isolate;
 }
 
@@ -278,14 +278,14 @@ onUnmounted(() => {
   min-width: 0;
   height: 100%;
   overflow: hidden;
-  color: white;
+  color: #ffffff;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   user-select: none;
 }
 
 .project-slide:hover {
-  color: white;
+  color: #ffffff;
 }
 
 .project-slide-image {
@@ -298,12 +298,12 @@ onUnmounted(() => {
 .project-slide-shade {
   position: absolute;
   inset: 0;
-  bottom: 0px;
   background: linear-gradient(
     180deg,
-   transparent 60%, 
-   rgba(0, 0, 0, 0.7) 85%,
-   rgba(0, 0, 0, 1) 100%);
+    transparent 60%,
+    rgb(0 0 0 / 0.7) 85%,
+    rgb(0 0 0 / 1) 100%
+  );
   pointer-events: none;
 }
 
@@ -316,22 +316,24 @@ onUnmounted(() => {
   z-index: 1;
   max-width: calc(100% - 120px);
   gap: 4px;
-  color: white;
+  color: #ffffff;
 }
+
 .project-slide-title {
   font-size: 22px;
 }
+
 .project-slide-description {
-  opacity: 55%;
+  opacity: 0.55;
 }
+
 .edge-control {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  inset-block: 0;
   z-index: 2;
   width: 18%;
   min-width: 48px;
-  color: white;
+  color: #ffffff;
   opacity: 0;
   transition: opacity 160ms ease;
 }
@@ -340,16 +342,16 @@ onUnmounted(() => {
   position: absolute;
   top: 50%;
   translate: 0 -50%;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   font-size: 3rem;
   font-weight: 200;
   line-height: 1;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.75);
 }
 
 .edge-control-left {
   left: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.32), transparent);
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.32), transparent);
 }
 
 .edge-control-left span {
@@ -358,7 +360,7 @@ onUnmounted(() => {
 
 .edge-control-right {
   right: 0;
-  background: linear-gradient(-90deg, rgba(0, 0, 0, 0.32), transparent);
+  background: linear-gradient(-90deg, rgb(0 0 0 / 0.32), transparent);
 }
 
 .edge-control-right span {
@@ -367,11 +369,10 @@ onUnmounted(() => {
 
 @media (hover: hover) {
   .project-banner:hover::after {
-    box-shadow: inset 0 0 0 2px white;
+    box-shadow: inset 0 0 0 2px #ffffff;
   }
 
-  .project-banner:hover:not(:active) .edge-control,
-  .edge-control:focus-visible {
+  .project-banner:hover:not(:active) .edge-control {
     opacity: 0.55;
   }
 
@@ -396,16 +397,15 @@ onUnmounted(() => {
   height: 8px;
   min-width: 8px;
   border-radius: 50%;
-  background: white;
+  background: #ffffff;
   opacity: 0.32;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
   transition: opacity 160ms ease;
 }
 
 .pip.active {
   opacity: 1;
 }
-
 
 @media (hover: none) {
   .edge-control {

@@ -42,32 +42,28 @@ useActiveAnchor(container, marker)
 }
 
 .outline-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   position: relative;
   z-index: 1;
-  gap:  16PX;
+  gap: 16px;
   display: flex;
   flex-direction: column;
 }
 
-.outline-title{
+.outline-title {
   font-size: 16px;
-  padding: 0px 0px 20px;
+  padding-bottom: 20px;
 }
 
 .outline-link {
   display: block;
   font-size: 1rem;
-  color: var(--vp-c-text-2);
+  color: var(--color-text-muted);
   text-decoration: none;
   transition: color 0.25s;
 }
 
 .outline-link:hover,
 .outline-link.active {
-  color: var(--vp-c-text-1);
+  color: var(--color-text);
 }
-
 </style>

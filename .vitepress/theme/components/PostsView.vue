@@ -18,12 +18,14 @@ const { filteredPosts } = usePostTags()
 .layout {
   display: grid;
 }
+
 .content {
   display: grid;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--content-max-width);
   margin: 0 auto;
 }
+
 .article-list {
   width: 100%;
   margin-inline: auto;

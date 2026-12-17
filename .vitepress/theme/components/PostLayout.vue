@@ -59,8 +59,38 @@ const route = useRoute()
 </template>
 
 <style scoped>
+.post-view {
+  --post-header-padding: 48px 48px 0;
+  --post-content-padding: 12px 12px 48px 48px;
+  min-height: calc(100dvh - var(--header-height));
+}
+
+.post-view.has-bg {
+  --post-header-padding: 48px 48px 16px;
+  --post-content-padding: 24px 48px 48px;
+  background: var(--color-bg-card-alt);
+}
+
+.post-header {
+  padding: var(--post-header-padding);
+}
+
+.post-header.has-bg {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+}
+
 .post-title {
   margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+  line-height: 40px;
+  font-size: 28px;
+  font-weight: 200;
+}
+
+.post-header p {
+  margin: 16px 0;
+  line-height: 28px;
 }
 
 .post-tags {
@@ -69,56 +99,46 @@ const route = useRoute()
   gap: 0.5rem;
   margin-bottom: 2rem;
 }
-.post-view {
-  min-height: calc(100dvh - var(--header-height));
-}
-.post-header.has-bg {
-  padding: 48px 48px 16px 48px;
-}
-.post-header:not(.has-bg) {
-  padding: 48px 48px 0px 48px;
-}
 
-.comments{
-  margin: 48px;
-}
-.post-content.has-bg {
-  padding: 24px 48px 48px 48px;
-}
-.post-content:not(.has-bg) {
-  padding: 12px 12px 48px 48px;
-}
-.post-header.has-bg {
-  background: var(--color-accent);
-  color: var(--color-accent-fg);
-}
-.post-view.has-bg {
-  background: var(--color-bg-card-alt);
-}
 .tag-button {
   background: var(--color-bg-card);
   color: var(--color-text);
 }
+
+.post-content {
+  padding: var(--post-content-padding);
+}
+
+.comments {
+  margin: 48px;
+}
+
 .post-aside-sticky-tags {
   overflow: hidden;
 }
-@media (max-width: 1120px) {
-  .post-content.has-bg,
-  .post-content:not(.has-bg) {
-    padding: 12px 48px 48px 48px;
+
+@media (width >= 768px) {
+  .post-title {
+    font-size: 32px;
   }
 }
-@media (max-width: 720px) {
-  .post-content.has-bg,
-  .post-content:not(.has-bg) {
-    padding: 0 24px 24px 24px;
+
+@media (width <= 1120px) {
+  .post-view,
+  .post-view.has-bg {
+    --post-content-padding: 12px 48px 48px;
   }
-  .comments{
+}
+
+@media (width <= 720px) {
+  .post-view,
+  .post-view.has-bg {
+    --post-header-padding: 24px 24px 4px;
+    --post-content-padding: 0 24px 24px;
+  }
+
+  .comments {
     margin: 24px;
-  }
-  .post-header.has-bg,
-  .post-header:not(.has-bg) {
-    padding: 24px 24px 4px 24px;
   }
 }
 </style>

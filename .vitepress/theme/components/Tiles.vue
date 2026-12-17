@@ -37,12 +37,13 @@ import Tile from './Tile.vue'
   --tile-gap: 4px;
   --tile-rows: 2;
   --tile-columns: 3;
-  position: relative;
-  display: grid;
-  height: calc(
+  --tile-grid-height: calc(
     var(--tile-rows) * var(--tile-size) + (var(--tile-rows) - 1) *
       var(--tile-gap)
   );
+  position: relative;
+  display: grid;
+  height: var(--tile-grid-height);
   grid-template-columns: 1fr calc(
       var(--tile-columns) * var(--tile-size) + (var(--tile-columns) - 1) *
         var(--tile-gap)
@@ -55,8 +56,7 @@ import Tile from './Tile.vue'
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
-  row-gap: var(--tile-gap);
-  column-gap: var(--tile-gap);
+  gap: var(--tile-gap);
 }
 
 .tile-banner {
@@ -74,10 +74,10 @@ import Tile from './Tile.vue'
 }
 
 .tiles-content > :first-child {
-  --tile-color: white;
+  --tile-color: #ffffff;
   grid-row: 1 / 3;
   background-image: url('../assets/image.png');
-  background-position: center center;
+  background-position: center;
   background-size: cover;
 }
 
@@ -107,22 +107,20 @@ import Tile from './Tile.vue'
   right: 0;
 }
 
-@media (max-width: 1000px) {
+@media (width <= 1000px) {
   .tiles {
     height: auto;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: clamp(180px, 24svh, 300px) calc(
-        var(--tile-rows) * var(--tile-size) + (var(--tile-rows) - 1) *
-          var(--tile-gap)
-      );
+    grid-template-rows: clamp(180px, 24svh, 300px) var(--tile-grid-height);
     row-gap: var(--tile-gap);
   }
 }
 
-@media (max-width: 520px) {
+@media (width <= 520px) {
   .tiles {
     --tile-size: 118px;
   }
+
   .tiles-content h4 {
     font-size: 20px;
   }

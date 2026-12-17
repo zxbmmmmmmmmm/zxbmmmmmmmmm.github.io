@@ -49,21 +49,15 @@ const prevPost = computed(() =>
   display: flex;
   margin: 0 48px 48px;
 }
-.divider {
-  margin: 0 48px;
-}
-.divider-item {
-  height: 20px;
-  width: 20px;
-  background: var(--color-accent);
-}
 
 .icon {
   position: absolute;
   height: 100px;
   width: 100px;
   opacity: 0;
-  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition:
+    opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    translate 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .icon-left {
@@ -86,25 +80,11 @@ const prevPost = computed(() =>
   padding: 20px 16px;
   color: var(--color-text);
   text-decoration: none;
-  transition: background 0.15s;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
   min-width: 0;
   -webkit-tap-highlight-color: transparent;
-}
-
-@media (hover: hover) {
-  a.post-nav-item:hover .icon {
-    opacity: 0.2;
-  }
-  a.post-nav-item:hover .icon-left {
-    transform: translateX(-20px);
-  }
-  a.post-nav-item:hover .icon-right {
-    transform: translateX(20px);
-  }
-  a.post-nav-item:hover {
-    background: var(--color-accent-tint);
-    color: var(--color-accent-tint-fg);
-  }
 }
 
 .post-nav-item.prev {
@@ -122,10 +102,6 @@ const prevPost = computed(() =>
   text-transform: uppercase;
 }
 
-a.post-nav-item:hover .nav-direction {
-  color: inherit;
-}
-
 .nav-title {
   line-height: 1.4;
   overflow: hidden;
@@ -135,23 +111,43 @@ a.post-nav-item:hover .nav-direction {
   -webkit-box-orient: vertical;
 }
 
-@media (min-width: 720px) {
+@media (hover: hover) {
+  a.post-nav-item:hover {
+    background: var(--color-accent-tint);
+    color: var(--color-accent-tint-fg);
+  }
+
+  a.post-nav-item:hover .nav-direction {
+    color: inherit;
+  }
+
+  a.post-nav-item:hover .icon {
+    opacity: 0.2;
+  }
+
+  a.post-nav-item:hover .icon-left {
+    translate: -20px 0;
+  }
+
+  a.post-nav-item:hover .icon-right {
+    translate: 20px 0;
+  }
+}
+
+@media (width > 720px) {
   .post-nav-item {
     max-width: 360px;
   }
+
   .post-nav-item.next {
     margin-left: auto;
   }
 }
 
-@media (max-width: 720px) {
+@media (width <= 720px) {
   .post-nav {
     flex-direction: column;
     margin: 0 12px 12px;
-  }
-
-  .post-nav-item.prev {
-    border-right: none;
   }
 
   .post-nav-item.next {

@@ -53,14 +53,14 @@ function getAriaLabel(tag: string): string {
 </template>
 
 <style scoped>
-.tag-filter .tag-filter-title {
+.tag-filter-title {
   margin: 0;
   padding-bottom: 20px;
   line-height: 24px;
   font-size: 16px;
 }
 
-.tag-filter .tag-filter-list {
+.tag-filter-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -75,11 +75,12 @@ function getAriaLabel(tag: string): string {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-inline: 8px;
   max-height: calc(var(--tag-filter-row-height) * 5 + 16px * 4);
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 .tag-filter-sidebar .tag-filter-link {
@@ -88,7 +89,7 @@ function getAriaLabel(tag: string): string {
 
 .tag-filter-link {
   display: block;
-  color: var(--vp-c-text-2);
+  color: var(--color-text-muted);
   font-size: 1rem;
   text-decoration: none;
   transition: color 0.25s;
@@ -96,7 +97,7 @@ function getAriaLabel(tag: string): string {
 
 .tag-filter-link:hover,
 .tag-filter-link.active {
-  color: var(--vp-c-text-1);
+  color: var(--color-text);
 }
 
 .tag-filter-mobile {
@@ -115,50 +116,32 @@ function getAriaLabel(tag: string): string {
 }
 
 .tag-filter-sidebar .tag-filter-list::-webkit-scrollbar {
-  -webkit-appearance: none;
   width: 5px;
-  height: 0;
 }
 
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-button,
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-button:single-button,
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-button:vertical:decrement,
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-button:vertical:increment {
-  -webkit-appearance: none;
+.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-button {
   display: none;
-  width: 0;
-  height: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
 }
 
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-track,
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-track-piece {
-  border-radius: 0;
+.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-track {
   background: transparent;
 }
 
 .tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-thumb {
-  -webkit-appearance: none;
   border-radius: 999px;
   background: var(--color-border);
-}
-
-.tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-corner {
-  display: none;
-  background: transparent;
 }
 
 .tag-filter-sidebar .tag-filter-list::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-faint);
 }
 
-@media (max-width: 1120px) {
+@media (width <= 1120px) {
   .tag-filter-mobile {
     display: block;
   }
-  .tag-filter-title{
+
+  .tag-filter-title {
     display: none;
   }
 }

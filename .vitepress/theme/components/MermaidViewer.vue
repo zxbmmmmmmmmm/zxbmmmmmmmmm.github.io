@@ -337,7 +337,7 @@ function stopDragging(event: PointerEvent) {
   align-items: center;
   justify-content: flex-end;
   gap: 4px;
-  color: var(--vp-c-text-1);
+  color: var(--color-text);
   background: var(--color-bg-subtle);
 }
 
@@ -348,13 +348,13 @@ function stopDragging(event: PointerEvent) {
 }
 
 .mermaid-tool-button:disabled {
-  color: var(--vp-c-text-3);
+  color: var(--color-text-faint);
   cursor: default;
 }
 
 .mermaid-zoom-label {
   text-align: center;
-  color: var(--vp-c-text-2);
+  color: var(--color-text-muted);
   user-select: none;
   font-size: 0.9rem;
 }

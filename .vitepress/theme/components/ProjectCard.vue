@@ -42,16 +42,17 @@ defineProps<{
   overflow: hidden;
 }
 
-.project-card img {
-  image-rendering: -webkit-optimize-contrast;
-}
-
 .project-header-image {
   display: block;
   width: 100%;
   height: 200px;
   object-fit: cover;
   margin: 0;
+}
+
+.project-body {
+  position: relative;
+  overflow: hidden;
 }
 
 .project-body-content {
@@ -62,13 +63,8 @@ defineProps<{
   z-index: 2;
 }
 
-.project-body {
-  position: relative;
-  overflow: hidden;
-}
-
 .project-card h3 {
-  margin: 0px;
+  margin: 0;
   font-weight: 400;
   line-height: 2rem;
   letter-spacing: 0.5px;
@@ -83,33 +79,22 @@ defineProps<{
   line-height: 1rem;
 }
 
+.tag-list {
+  gap: 0.25rem;
+}
+
 .tag-list li:not(:first-child)::before {
-  content: "·";
+  content: '·';
   color: var(--color-text-muted);
   display: inline-block;
   margin-right: 0.25rem;
 }
 
 .tag-text {
-  padding: 0rem;
+  padding: 0;
   color: var(--color-text-muted);
-  margin: 0px;
+  margin: 0;
   line-height: 1rem;
-}
-
-.project-card .tag-list {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.bg,
-.bg-2 {
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 80%;
-  pointer-events: none;
-  transition: transform 0.2s ease;
 }
 
 .bg-container {
@@ -124,21 +109,27 @@ defineProps<{
   z-index: 0;
 }
 
+.bg,
+.bg-2 {
+  width: 100%;
+  height: 80%;
+  pointer-events: none;
+  transition: scale 0.2s ease;
+}
+
 .bg {
   background: var(--color-bg-elevated);
-  z-index: -1;
-}
-
-.project-card:hover .bg {
-  transform: scale(2);
-}
-
-.project-card:hover .bg-2 {
-  transform: scale(1.2);
 }
 
 .bg-2 {
   background: var(--color-bg-subtle);
-  z-index: 1;
+}
+
+.project-card:hover .bg {
+  scale: 2;
+}
+
+.project-card:hover .bg-2 {
+  scale: 1.2;
 }
 </style>
