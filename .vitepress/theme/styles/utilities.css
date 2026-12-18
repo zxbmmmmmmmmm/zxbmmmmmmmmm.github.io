@@ -1,6 +1,15 @@
 /* Shared utility styles used across multiple components */
 
 @layer utilities {
+  /* Full-bleed section: background spans full width while content stays centered within --content-max-width. */
+  .full-bleed {
+    --gutter: 48px;
+    padding-inline: max(
+      var(--gutter),
+      calc(50% - var(--content-max-width) / 2 + var(--gutter))
+    );
+  }
+
   /* Overlay link used by tiles that also contain nested links. */
   .tile-overlay {
     position: absolute;

@@ -30,35 +30,29 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
-  <header class="site-header" :class="{ 'header-hidden': hidden }">
-    <div class="header-inner">
-      <a class="site-logo" href="/">{{ title }}</a>
-      <ul>
-        <a href="/posts">文章</a>
-        <a href="/projects">项目</a>
-        <a href="/friends">友链</a>
-        <a href="/board">留言板</a>
-      </ul>
-    </div>
+  <header class="site-header full-bleed" :class="{ 'header-hidden': hidden }">
+    <a class="site-logo" href="/">{{ title }}</a>
+    <ul>
+      <a href="/posts">文章</a>
+      <a href="/projects">项目</a>
+      <a href="/friends">友链</a>
+      <a href="/board">留言板</a>
+    </ul>
   </header>
 </template>
 
 <style scoped>
 .site-header {
+  --gutter: 32px;
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-bg-page);
-  border-bottom: 1px solid var(--color-divider);
-}
-
-.header-inner {
-  max-width: var(--content-max-width);
-  margin: 0 auto;
   display: flex;
-  padding: 16px 32px;
   align-items: center;
   gap: 2rem;
+  padding-block: 16px;
+  background: var(--color-bg-page);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .site-logo {
@@ -81,7 +75,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 @media (width <= 640px) {
-  .header-inner {
+  .site-header {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.75rem;

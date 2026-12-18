@@ -7,23 +7,14 @@ const { filteredPosts } = usePostTags()
 </script>
 
 <template>
-  <div class="layout">
-    <div class="content">
-      <PostTagFilter variant="mobile" />
-      <ArticleList class="article-list" :posts="filteredPosts" />
-    </div>
+  <div class="posts-view">
+    <PostTagFilter variant="mobile" />
+    <ArticleList class="article-list" :posts="filteredPosts" />
   </div>
 </template>
 <style scoped>
-.layout {
+.posts-view {
   display: grid;
-}
-
-.content {
-  display: grid;
-  width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
 }
 
 .article-list {

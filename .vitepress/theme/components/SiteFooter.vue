@@ -12,7 +12,7 @@ const year = new Date().getFullYear()
 
 <template>
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-main full-bleed">
       <div class="footer-brand">
         <a href="/" class="footer-logo">Betta_Fish</a>
         <p class="footer-desc">{{ text }}</p>
@@ -67,11 +67,9 @@ const year = new Date().getFullYear()
         </div>
       </nav>
     </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-text">
-        <span>© {{ year }} Betta_Fish</span>
-        <span>Built with VitePress</span>
-      </div>
+    <div class="footer-bottom full-bleed">
+      <span>© {{ year }} Betta_Fish</span>
+      <span>Built with VitePress</span>
     </div>
   </footer>
 </template>
@@ -84,12 +82,10 @@ const year = new Date().getFullYear()
   margin-top: auto;
 }
 
-.footer-inner {
+.footer-main {
   display: flex;
   gap: 4rem;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  padding: 2.5rem 48px 2rem;
+  padding-block: 2.5rem 2rem;
 }
 
 .footer-logo {
@@ -141,19 +137,14 @@ const year = new Date().getFullYear()
 }
 
 .footer-bottom {
+  display: flex;
+  gap: 16px;
+  padding-block: 24px;
   border-top: 1px solid var(--color-nav-border);
 }
 
-.footer-bottom-text {
-  display: flex;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
-  padding: 24px 48px;
-  gap: 16px;
-}
-
 @media (width <= 640px) {
-  .footer-inner {
+  .footer-main {
     flex-direction: column;
     gap: 2rem;
   }

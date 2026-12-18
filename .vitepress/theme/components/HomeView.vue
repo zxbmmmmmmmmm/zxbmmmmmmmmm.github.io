@@ -101,87 +101,77 @@ onUnmounted(() => {
 
 <template>
   <div class="layout">
-    <div class="section header">
-      <div class="section-content">
-        <Tiles />
-      </div>
+    <div class="section header full-bleed">
+      <Tiles />
     </div>
-    <div class="section">
-      <div class="section-content first-post">
-        <h5>
-          {{ posts[0].date.string }}
-        </h5>
-        <a :href="posts[0].url">
-          <h3>
-            {{ posts[0].title }}
-          </h3>
-        </a>
-        <div v-if="posts[0].excerpt" v-html="posts[0].excerpt"></div>
-        <a class="continue-reading" :href="posts[0].url">
-          <ArrowRight2 />
-          <p>继续阅读</p>
-        </a>
-      </div>
+    <div class="section first-post full-bleed">
+      <h5>
+        {{ posts[0].date.string }}
+      </h5>
+      <a :href="posts[0].url">
+        <h3>
+          {{ posts[0].title }}
+        </h3>
+      </a>
+      <div v-if="posts[0].excerpt" v-html="posts[0].excerpt"></div>
+      <a class="continue-reading" :href="posts[0].url">
+        <ArrowRight2 />
+        <p>继续阅读</p>
+      </a>
     </div>
 
-    <div class="section posts-section">
-      <ul class="section-content posts-section-content">
-        <li v-for="post in posts.slice(1, 4)">
-          <div class="post-item">
-            <a :href="post.url">
-              <h4>{{ post.title }}</h4>
-            </a>
-            <div class="post-item-excerpt" v-if="post.excerpt" v-html="post.excerpt"></div>
-            <a class="continue-reading" :href="post.url">
-              <ArrowRight2 />
-              <p>继续阅读</p>
-            </a>
-          </div>
+    <ul class="section posts-section full-bleed">
+      <li v-for="post in posts.slice(1, 4)">
+        <div class="post-item">
+          <a :href="post.url">
+            <h4>{{ post.title }}</h4>
+          </a>
+          <div class="post-item-excerpt" v-if="post.excerpt" v-html="post.excerpt"></div>
+          <a class="continue-reading" :href="post.url">
+            <ArrowRight2 />
+            <p>继续阅读</p>
+          </a>
+        </div>
+      </li>
+    </ul>
+    <div class="section section-tags full-bleed">
+      <h2>标签</h2>
+      <ul class="tags-list">
+        <li v-for="tag in tags">
+          <a :href="getTagLink(tag.name)">
+            <h3>
+              {{ tag.name }}
+            </h3>
+          </a>
         </li>
       </ul>
     </div>
-    <div class="section">
-      <div class="section-content section-content-tags">
-        <h2>标签</h2>
-        <ul class="tags-list">
-          <li v-for="tag in tags">
-            <a :href="getTagLink(tag.name)">
-              <h3>
-                {{ tag.name }}
-              </h3>
-            </a>
+    <div class="section section-projects full-bleed">
+      <div class="carousel-header">
+        <h2>项目</h2>
+        <div class="carousel-controls">
+          <button class="carousel-btn" :disabled="!canScrollPrev" @click="scrollPrev">
+            <ArrowLeft2 />
+          </button>
+          <button class="carousel-btn" :disabled="!canScrollNext" @click="scrollNext">
+            <ArrowRight2 />
+          </button>
+        </div>
+      </div>
+      <div
+        class="carousel-container"
+        :class="{ 'is-scrolling': isCarouselScrolling }"
+        ref="carouselContainer"
+      >
+        <ul class="projects-grid" ref="carousel">
+          <li
+            v-for="(project, index) in projects"
+            :key="project.url"
+            :class="{ 'is-visible': isProjectVisible(index) }"
+          >
+            <ProjectCard v-bind="project" />
           </li>
         </ul>
-      </div>
-    </div>
-    <div class="section section-projects">
-      <div class="section-content section-content-projects">
-        <div class="carousel-header">
-          <h2>项目</h2>
-          <div class="carousel-controls">
-            <button class="carousel-btn" :disabled="!canScrollPrev" @click="scrollPrev">
-              <ArrowLeft2 />
-            </button>
-            <button class="carousel-btn" :disabled="!canScrollNext" @click="scrollNext">
-              <ArrowRight2 />
-            </button>
-          </div>
-        </div>
-        <div
-          class="carousel-container"
-          :class="{ 'is-scrolling': isCarouselScrolling }"
-          ref="carouselContainer"
-        >
-          <ul class="projects-grid" ref="carousel">
-            <li
-              v-for="(project, index) in projects"
-              :key="project.url"
-              :class="{ 'is-visible': isProjectVisible(index) }"
-            >
-              <ProjectCard v-bind="project" />
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
@@ -189,20 +179,14 @@ onUnmounted(() => {
 <style scoped>
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .section {
-  min-height: clamp(200px, 25svh, 300px);
-  padding: 24px 64px;
-  align-content: center;
-}
-
-.section-content {
   display: grid;
-  padding: 24px;
-  width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+  min-height: clamp(200px, 25svh, 300px);
+  padding-block: 48px;
+  align-content: center;
 }
 
 /* === Hero Header === */
@@ -240,16 +224,12 @@ onUnmounted(() => {
 
 .posts-section {
   --posts-section-bg: #5c2d91;
-  background: var(--posts-section-bg);
-  color: #ffffff;
-  width: 100%;
-}
-
-.posts-section-content {
   display: flex;
-  width: 100%;
+  align-items: center;
   gap: 4rem;
   overflow-x: auto;
+  background: var(--posts-section-bg);
+  color: #ffffff;
 }
 
 .post-item {
@@ -273,7 +253,7 @@ onUnmounted(() => {
 }
 
 /* === Tags Section === */
-.section-content-tags {
+.section-tags {
   gap: 1rem;
 }
 
@@ -290,12 +270,9 @@ onUnmounted(() => {
 
 /* === Projects Carousel Section === */
 .section-projects {
+  gap: 24px;
   background: var(--color-accent);
   color: var(--color-accent-fg);
-}
-
-.section-content-projects {
-  gap: 24px;
 }
 
 .carousel-header {
@@ -380,14 +357,16 @@ onUnmounted(() => {
 
 @media (width < 720px) {
   .section {
-    padding: 24px 16px;
+    --gutter: 40px;
   }
 }
 
 @media (width >= 720px) {
-  .posts-section-content {
+  .posts-section {
     display: grid;
+    align-items: stretch;
     grid-template-columns: repeat(3, 1fr);
+    overflow-x: visible;
   }
 
   .header {
