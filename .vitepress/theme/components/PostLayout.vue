@@ -16,28 +16,26 @@ const route = useRoute()
 <template>
   <section class="post-page">
     <div class="post-header full-bleed" :class="{ 'has-bg': frontmatter.date }">
+      <h5 v-if="frontmatter.date">
+        {{ formatDate(new Date(frontmatter.date)) }}
+      </h5>
+
       <h1 v-if="frontmatter.title" class="post-title">
         {{ frontmatter.title }}
       </h1>
-      <p v-if="frontmatter.date">
-        {{ formatDate(new Date(frontmatter.date)) }}
-      </p>
-      <div v-if="frontmatter.tag?.length" class="post-tags">
-        <VButton
-          class="tag-button"
-          v-for="tag in frontmatter.tag"
-          :key="tag"
-          :text="tag"
-          :href="getTagLink(tag)"
-          :normalize-href="false"
-        />
+      <div class="post-tags">
+        <template v-for="(tag, index) in frontmatter.tag" :key="tag">
+          <a class="post-tag" :href="getTagLink(tag)">{{ tag }}</a>
+          <span
+            class="post-tag-divide"
+            v-if="Number(index) < frontmatter.tag.length - 1"
+            >,</span
+          >
+        </template>
       </div>
     </div>
     <div class="post-view" :class="{ 'has-bg': frontmatter.date }">
-      <Content
-        class="post-content"
-        :class="{ 'has-bg': frontmatter.date }"
-      />
+      <Content class="post-content" :class="{ 'has-bg': frontmatter.date }" />
       <PostAttachments class="post-attachments-mobile" />
       <PostNavigation />
       <GiscusComments
@@ -68,38 +66,55 @@ const route = useRoute()
 
 <style scoped>
 .post-page {
-  --aside-width: 256px;
+  --aside-width: 0px;
   display: grid;
   grid-template-columns:
     [full-start] minmax(0, 1fr)
-    [content-start] minmax(0, calc(var(--content-max-width) - var(--aside-width)))
+    [content-start] minmax(
+      0,
+      calc(var(--content-max-width) - var(--aside-width))
+    )
     [aside-start] var(--aside-width)
     [content-end] minmax(0, 1fr) [full-end];
+}
+.post-tag {
+  color: var(--color-accent-fg);
+}
+
+.post-tag-divide {
+  margin: 0 8px 0 2px;
+}
+
+.post-tag:hover {
+  opacity: 0.8;
 }
 
 .post-header {
   grid-column: full;
   padding-block: 48px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .post-header.has-bg {
-  padding-block: 48px 16px;
-  background: var(--color-accent);
+  padding-block: 48px;
+  background: var(--color-bg-card-alt);
   color: var(--color-accent-fg);
 }
 
 .post-view {
   grid-column: content-start / aside-start;
-  --post-content-padding: 12px 12px 48px 48px;
+  --post-content-padding: 12px 48px 48px;
   min-height: calc(100dvh - var(--header-height));
 }
 
 .post-view.has-bg {
   --post-content-padding: 24px 48px 48px;
-  background: var(--color-bg-card-alt);
 }
 
 .post-aside {
+  display: none;
   grid-column: aside-start / content-end;
   padding: 32px;
 }
@@ -123,7 +138,6 @@ const route = useRoute()
 }
 
 .post-title {
-  margin-bottom: 1rem;
   letter-spacing: -0.02em;
   line-height: 40px;
   font-size: 28px;
@@ -138,13 +152,6 @@ const route = useRoute()
 .post-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-
-.tag-button {
-  background: var(--color-bg-card);
-  color: var(--color-text);
 }
 
 .post-content {
@@ -161,20 +168,27 @@ const route = useRoute()
   }
 }
 
+@media (width > 1120px) {
+  .post-page:has(
+    .post-aside-sticky > *,
+    .post-content :deep(h2[id]),
+    .post-content :deep(h3[id])
+  ) {
+    --aside-width: 256px;
+
+    .post-aside {
+      display: block;
+    }
+
+    .post-view:not(.has-bg) {
+      --post-content-padding: 12px 12px 48px 48px;
+    }
+  }
+}
+
 @media (width <= 1120px) {
-  .post-page {
-    grid-template-columns:
-      [full-start content-start] minmax(0, 1fr) [content-end full-end];
-  }
-
-  .post-view,
   .post-view.has-bg {
-    grid-column: content;
     --post-content-padding: 12px 48px 48px;
-  }
-
-  .post-aside {
-    display: none;
   }
 
   .post-attachments-mobile {
@@ -187,7 +201,8 @@ const route = useRoute()
   .post-header,
   .post-header.has-bg {
     --gutter: 24px;
-    padding-block: 24px 4px;
+    padding-block: 24px;
+    gap: 0.5rem;
   }
 
   .post-view,
